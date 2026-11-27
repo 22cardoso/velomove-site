@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeloMove — Mobilidade Urbana Inteligente</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
+  <!-- CABEÇALHO -->
+  <header class="header">
+    <div class="container header-content">
+      <a href="#inicio" class="logo" aria-label="VeloMove Página Inicial">
+        <span class="logo-icon" aria-hidden="true">⚡</span> Velo<strong>Move</strong>
+      </a>
+
+      <nav class="nav" aria-label="Navegação Principal">
+        <a href="#inicio">Início</a>
+        <a href="#categorias">Categorias</a>
+        <a href="#como-funciona">Como Funciona</a>
+        <a href="#acessibilidade">Acessibilidade</a>
+        <a href="#contato">Contato</a>
+        <a href="#login" class="btn btn-outline">Entrar</a>
+      </nav>
+
+      <button id="quickThemeToggle" class="btn-icon" aria-label="Alternar modo claro e escuro" title="Alternar tema">
+        🌙
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo-principal">
+    <!-- HERO + ABAS DE PESQUISA -->
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <span class="badge">Mobilidade 24h • Frota Verificada</span>
+          <h1>Chegue ao seu destino com rapidez, segurança e preço justo.</h1>
+          <p>
+            Peça corridas urbanas, simule tarifas antes de embarcar ou envie encomendas
+            com rastreamento em tempo real pelo VeloMove.
+          </p>
+        </div>
+
+        <!-- ABAS DE PESQUISA -->
+        <div class="search-card">
+          <div class="tabs" role="tablist" aria-label="Opções de serviço">
+            <button class="tab-btn active" role="tab" aria-selected="true" data-tab="corrida">🚗 Pedir Corrida</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="tarifa">💰 Simular Tarifa</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="entrega">📦 Entregas</button>
+          </div>
+
+          <form id="searchForm" class="search-form">
+            <div class="form-group">
+              <label for="origem">Local de partida</label>
+              <input type="text" id="origem" placeholder="Ex.: Av. Paulista, 1000" required />
+            </div>
+            <div class="form-group">
+              <label for="destino">Destino</label>
+              <input type="text" id="destino" placeholder="Ex.: Aeroporto de Congonhas" required />
+            </div>
+            <div class="form-group" id="extraFieldGroup" hidden>
+              <label for="extraInfo" id="extraLabel">Peso estimado (kg)</label>
+              <input type="text" id="extraInfo" placeholder="Ex.: Até 5 kg" />
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" id="searchSubmitBtn">
+              Calcular e Buscar Motorista
+            </button>
+          </form>
+
+          <div id="searchResult" class="result-box" aria-live="polite" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARROSSEL DE IMAGENS -->
+    <section class="section" aria-labelledby="titulo-carrossel">
+      <div class="container">
+        <h2 id="titulo-carrossel" class="section-title">Por que escolher o VeloMove?</h2>
+
+        <div class="carousel" role="region" aria-label="Destaques do VeloMove">
+          <div class="carousel-track" id="carouselTrack">
+            <article class="carousel-slide active">
+              <img
+                src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1200&q=80"
+                alt="Motorista conduzindo veículo moderno em avenida urbana iluminada"
+              />
+              <div class="carousel-caption">
+                <h3>Monitoramento 24 horas</h3>
+                <p>Compartilhe sua rota em tempo real com contatos de confiança e conte com botão de emergência.</p>
+              </div>
+            </article>
+
+            <article class="carousel-slide">
+              <img
+                src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=1200&q=80"
+                alt="Carro elétrico conectado a estação de recarga sustentável"
+              />
+              <div class="carousel-caption">
+                <h3>Frota VeloEco 100% Elétrica</h3>
+                <p>Viaje com conforto silencioso e zero emissão de carbono nas principais regiões metropolitanas.</p>
+              </div>
+            </article>
+
+            <article class="carousel-slide">
+              <img
+                src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=80"
+                alt="Passageira realizando pagamento digital pelo smartphone"
+              />
+              <div class="carousel-caption">
+                <h3>Pagamento Transparente e Flexível</h3>
+                <p>Pague via Pix, cartão de crédito, carteira digital ou saldo VeloPass sem surpresas no valor final.</p>
+              </div>
+            </article>
+          </div>
+
+          <button class="carousel-control prev" id="prevSlide" aria-label="Slide anterior">&#10094;</button>
+          <button class="carousel-control next" id="nextSlide" aria-label="Próximo slide">&#10095;</button>
+
+          <div class="carousel-dots" id="carouselDots" aria-label="Selecionar slide"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARTÕES DE CATEGORIAS -->
+    <section id="categorias" class="section section-alt" aria-labelledby="titulo-categorias">
+      <div class="container">
+        <h2 id="titulo-categorias" class="section-title">Categorias para cada momento</h2>
+        <div class="cards-grid">
+          <article class="card">
+            <span class="card-tag">Mais popular</span>
+            <h3>🚗 VeloPop</h3>
+            <p>Corridas econômicas para o dia a dia com motoristas parceiros avaliados acima de 4,8 estrelas.</p>
+            <p class="price">A partir de <strong>R$ 9,90</strong></p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag">Espaço extra</span>
+            <h3>🚘 VeloConfort</h3>
+            <p>Veículos sedã ou SUV com ar-condicionado garantido e escolha de preferência de conversa.</p>
+            <p class="price">A partir de <strong>R$ 14,50</strong></p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag tag-eco">Zero emissão</span>
+            <h3>🌿 VeloEco</h3>
+            <p>Frota híbrida e elétrica para quem busca viagens silenciosas e menor impacto ambiental.</p>
+            <p class="price">A partir de <strong>R$ 13,00</strong></p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag tag-warn">Rápido</span>
+            <h3>📦 VeloFlash</h3>
+            <p>Envio de documentos, chaves e pacotes urbanos com retirada na porta em poucos minutos.</p>
+            <p class="price">A partir de <strong>R$ 8,50</strong></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARTÕES EXPLICATIVOS -->
+    <section id="como-funciona" class="section" aria-labelledby="titulo-explicativo">
+      <div class="container">
+        <h2 id="titulo-explicativo" class="section-title">Como funciona em 3 passos</h2>
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-number">1</div>
+            <h3>Informe seu destino</h3>
+            <p>Digite origem e destino na aba de pesquisa e visualize imediatamente o tempo de espera e o valor estimado.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-number">2</div>
+            <h3>Escolha sua categoria</h3>
+            <p>Selecione entre economia, conforto, sustentabilidade ou entrega expressa conforme sua necessidade.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-number">3</div>
+            <h3>Embarque com segurança</h3>
+            <p>Confira a placa, foto do motorista e código PIN de embarque antes de iniciar sua viagem.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA DEDICADA DE ACESSIBILIDADE -->
+    <section id="acessibilidade" class="section section-alt" aria-labelledby="titulo-acessibilidade">
+      <div class="container">
+        <h2 id="titulo-acessibilidade" class="section-title">Central de Acessibilidade (WCAG 2.1)</h2>
+        <p class="section-subtitle">
+          Personalize a interface do VeloMove para melhorar seu conforto visual e legibilidade.
+        </p>
+
+        <div class="a11y-panel">
+          <div class="a11y-control">
+            <h3>Tema Visual</h3>
+            <p>Alterne entre o Modo Claro (padrão) e o Modo Escuro (ideal para ambientes com pouca luz).</p>
+            <button id="toggleThemeBtn" class="btn btn-primary">Alternar Modo Claro / Escuro</button>
+          </div>
+
+          <div class="a11y-control">
+            <h3>Tamanho da Fonte</h3>
+            <p>Ajuste a escala tipográfica de todo o site sem quebrar o layout.</p>
+            <div class="btn-group">
+              <button id="fontDecrease" class="btn btn-outline" aria-label="Diminuir tamanho da fonte">A-</button>
+              <button id="fontReset" class="btn btn-outline" aria-label="Restaurar tamanho padrão da fonte">A (Padrão)</button>
+              <button id="fontIncrease" class="btn btn-outline" aria-label="Aumentar tamanho da fonte">A+</button>
+            </div>
+          </div>
+
+          <div class="a11y-control">
+            <h3>Alto Contraste</h3>
+            <p>Reforça bordas, links e contraste máximo para usuários com baixa visão.</p>
+            <button id="toggleContrastBtn" class="btn btn-secondary">Ativar / Desativar Alto Contraste</button>
+          </div>
+        </div>
+        <p id="a11yStatus" class="status-msg" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- PÁGINA / SEÇÃO DE LOGIN -->
+    <section id="login" class="section" aria-labelledby="titulo-login">
+      <div class="container login-wrapper">
+        <div class="login-card">
+          <h2 id="titulo-login">Acesse sua conta VeloMove</h2>
+          <p class="section-subtitle">Entre como passageiro ou motorista parceiro.</p>
+
+          <div class="tabs" role="tablist" aria-label="Tipo de conta">
+            <button type="button" class="tab-btn active" data-login-role="Passageiro">Passageiro</button>
+            <button type="button" class="tab-btn" data-login-role="Motorista">Motorista Parceiro</button>
+          </div>
+
+          <form id="loginForm" novalidate>
+            <div class="form-group">
+              <label for="loginEmail">E-mail</label>
+              <input type="email" id="loginEmail" placeholder="voce@email.com" required />
+            </div>
+
+            <div class="form-group">
+              <label for="loginPassword">Senha</label>
+              <div class="password-wrapper">
+                <input type="password" id="loginPassword" placeholder="Mínimo 6 caracteres" minlength="6" required />
+                <button type="button" id="togglePassword" class="btn-outline btn-small" aria-label="Mostrar ou ocultar senha">
+                  Mostrar
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Entrar</button>
+          </form>
+
+          <div id="loginFeedback" class="result-box" aria-live="polite" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO DE CONTATO COM FORMULÁRIO -->
+    <section id="contato" class="section section-alt" aria-labelledby="titulo-contato">
+      <div class="container contact-grid">
+        <div>
+          <h2 id="titulo-contato">Fale Conosco</h2>
+          <p>
+            Tem dúvidas sobre corridas, itens perdidos, parcerias corporativas ou cadastro de motoristas?
+            Nossa equipe responde em até 24 horas.
+          </p>
+          <ul class="contact-list">
+            <li><strong>Suporte 24h:</strong> 0800 555 2026</li>
+            <li><strong>E-mail:</strong> suporte@velomove.com.br</li>
+            <li><strong>Sede:</strong> Av. Paulista, 1500 — São Paulo, SP</li>
+          </ul>
+        </div>
+
+        <form id="contactForm" class="contact-card" novalidate>
+          <div class="form-group">
+            <label for="contactName">Nome completo</label>
+            <input type="text" id="contactName" placeholder="Seu nome" required />
+          </div>
+          <div class="form-group">
+            <label for="contactEmail">E-mail</label>
+            <input type="email" id="contactEmail" placeholder="seu@email.com" required />
+          </div>
+          <div class="form-group">
+            <label for="contactTopic">Assunto</label>
+            <select id="contactTopic">
+              <option value="suporte">Suporte ao Passageiro</option>
+              <option value="motorista">Quero ser Motorista</option>
+              <option value="empresas">VeloMove para Empresas</option>
+              <option value="acessibilidade">Sugestão de Acessibilidade</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="contactMessage">Mensagem</label>
+            <textarea id="contactMessage" rows="4" placeholder="Descreva como podemos ajudar..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Enviar Mensagem</button>
+          <div id="contactFeedback" class="result-box" aria-live="polite" hidden></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>⚡ VeloMove</h3>
+        <p>Mobilidade urbana acessível, segura e sustentável para todos.</p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#categorias">Categorias</a></li>
+          <li><a href="#como-funciona">Como Funciona</a></li>
+          <li><a href="#acessibilidade">Acessibilidade</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Institucional</h4>
+        <ul>
+          <li><a href="#login">Portal do Motorista</a></li>
+          <li><a href="#contato">Central de Ajuda</a></li>
+          <li><a href="#acessibilidade">Conformidade WCAG 2.1</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 VeloMove Mobilidade Urbana. Projeto Final de Desenvolvimento de Interfaces.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
