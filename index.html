@@ -188,38 +188,56 @@
     <!-- PÁGINA / SEÇÃO DE LOGIN -->
     <section id="login" class="section section-alt" aria-labelledby="titulo-login">
       <div class="container login-wrapper">
-        <div class="login-card">
-          <h2 id="titulo-login">Acesse sua conta VeloMove</h2>
-          <p class="section-subtitle">Entre como passageiro ou motorista parceiro.</p>
+       <div class="login-card">
+  <h2 id="titulo-login">Acesse sua conta VeloMove</h2>
+  <p class="section-subtitle">Entre como passageiro ou motorista parceiro.</p>
 
-          <div class="tabs" role="tablist" aria-label="Tipo de conta">
-            <button type="button" class="tab-btn active" data-login-role="Passageiro">Passageiro</button>
-            <button type="button" class="tab-btn" data-login-role="Motorista">Motorista Parceiro</button>
-          </div>
+  <div class="tabs" role="tablist" aria-label="Tipo de conta">
+    <button type="button" class="tab-btn active" data-login-role="Passageiro">Passageiro</button>
+    <button type="button" class="tab-btn" data-login-role="Motorista">Motorista Parceiro</button>
+  </div>
 
-          <form id="loginForm" novalidate>
-            <div class="form-group">
-              <label for="loginEmail">E-mail</label>
-              <input type="email" id="loginEmail" placeholder="voce@email.com" required />
-            </div>
+  <!-- FORMULÁRIO DE LOGIN -->
+  <form id="loginForm" novalidate>
+    <div class="form-group">
+      <label for="loginEmail">E-mail</label>
+      <input type="email" id="loginEmail" placeholder="voce@email.com" required />
+    </div>
 
-            <div class="form-group">
-              <label for="loginPassword">Senha</label>
-              <div class="password-wrapper">
-                <input type="password" id="loginPassword" placeholder="Mínimo 6 caracteres" minlength="6" required />
-                <button type="button" id="togglePassword" class="btn-outline btn-small" aria-label="Mostrar ou ocultar senha">
-                  Mostrar
-                </button>
-              </div>
-            </div>
-
-            <button type="submit" class="btn btn-primary btn-full">Entrar</button>
-          </form>
-
-          <div id="loginFeedback" class="result-box" aria-live="polite" hidden></div>
-        </div>
+    <div class="form-group">
+      <label for="loginPassword">Senha</label>
+      <div class="password-wrapper">
+        <input type="password" id="loginPassword" placeholder="Mínimo 6 caracteres" minlength="6" required />
+        <button type="button" id="togglePassword" class="btn-outline btn-small" aria-label="Mostrar ou ocultar senha">
+          Mostrar
+        </button>
       </div>
-    </section>
+    </div>
+
+    <div class="forgot-row">
+      <button type="button" id="forgotPasswordBtn" class="link-btn">Esqueci minha senha</button>
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-full">Entrar</button>
+  </form>
+
+  <!-- FORMULÁRIO DE RECUPERAÇÃO DE SENHA -->
+  <form id="forgotForm" hidden novalidate>
+    <p class="forgot-info">
+      Informe o e-mail cadastrado para enviarmos o link de redefinição de senha.
+    </p>
+    <div class="form-group">
+      <label for="recoveryEmail">E-mail de recuperação</label>
+      <input type="email" id="recoveryEmail" placeholder="voce@email.com" required />
+    </div>
+    <button type="submit" class="btn btn-primary btn-full">Enviar link de recuperação</button>
+    <button type="button" id="backToLoginBtn" class="btn btn-outline btn-full" style="margin-top: 10px;">
+      Voltar para o login
+    </button>
+  </form>
+
+  <div id="loginFeedback" class="result-box" aria-live="polite" hidden></div>
+</div>
 
     <!-- SEÇÃO DE CONTATO COM FORMULÁRIO -->
     <section id="contato" class="section" aria-labelledby="titulo-contato">
