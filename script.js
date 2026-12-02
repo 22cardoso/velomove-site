@@ -266,6 +266,42 @@ document.addEventListener("DOMContentLoaded", () => {
     loginFeedback.textContent = `Login realizado com sucesso como ${selectedRole} (${email})!`;
     loginForm.reset();
   });
+  /* =========================================
+     4.1. ESQUECI MINHA SENHA
+  ========================================= */
+  const forgotPasswordBtn = document.getElementById("forgotPasswordBtn");
+  const forgotForm = document.getElementById("forgotForm");
+  const backToLoginBtn = document.getElementById("backToLoginBtn");
+
+  if (forgotPasswordBtn && forgotForm && loginForm && backToLoginBtn && loginFeedback) {
+    forgotPasswordBtn.addEventListener("click", () => {
+      loginForm.hidden = true;
+      forgotForm.hidden = false;
+      loginFeedback.hidden = true;
+      document.getElementById("recoveryEmail")?.focus();
+    });
+
+    backToLoginBtn.addEventListener("click", () => {
+      forgotForm.hidden = true;
+      loginForm.hidden = false;
+      loginFeedback.hidden = true;
+      document.getElementById("loginEmail")?.focus();
+    });
+
+    forgotForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const recEmail = document.getElementById("recoveryEmail")?.value.trim() || "";
+
+      loginFeedback.hidden = false;
+      if (!recEmail.includes("@")) {
+        loginFeedback.textContent = "Informe um e-mail válido para recuperar sua senha.";
+        return;
+      }
+
+      loginFeedback.textContent = `Enviamos um link de redefinição de senha para ${recEmail}. Verifique sua caixa de entrada.`;
+      forgotForm.reset();
+    });
+  }
 
   /* =========================================
      5. FORMULÁRIO DE CONTATO
