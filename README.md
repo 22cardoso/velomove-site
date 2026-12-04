@@ -2,7 +2,7 @@ VeloMove — App de Mobilidade Urbana
 
 Site desenvolvido como Projeto Final da disciplina de Desenvolvimento de Interfaces (2/2026) no CEUB (Prof. Dr. Felipe Batista da Silva).
 
-O VeloMove é uma plataforma web de transporte urbano e entregas rápidas (no estilo Uber e 99), criada com foco em acessibilidade (WCAG 2.1) e boa experiência de uso.
+O VeloMove é uma plataforma web de mobilidade urbana e entregas rápidas que conecta passageiros, motoristas parceiros e envios expressos pela cidade. Como alternativa mais simples a apps como Uber e 99, oferece categorias para diferentes necessidades (econômica, conforto, elétrica e entregas) e permite simular preços e tempos de chegada antes mesmo de criar uma conta.
 
 O que o site tem
 
